@@ -1,0 +1,144 @@
+/*
+  Global styles: color tokens, base elements and the page container.
+  Each component keeps its own styles in a *.module.css file next to it.
+*/
+
+/* ---------- Color tokens (light) ---------- */
+:root {
+  --bg: #fbfaf7;
+  --surface: #ffffff;
+  --text: #1a1a1a;
+  --muted: #5f5d58;
+  --faint: #8c8a84;
+  --line: #e7e4dd;
+  --accent: #2f5bd3;
+  --accent-ink: #ffffff;
+  --chip: #f1efe9;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px rgb(0 0 0 / 0.05);
+  color-scheme: light;
+}
+
+/* ---------- Color tokens (dark): system setting, unless the toggle chose light ---------- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121212;
+    --surface: #1a1a1a;
+    --text: #ecebe8;
+    --muted: #a9a7a1;
+    --faint: #7b7973;
+    --line: #2a2a29;
+    --accent: #7ea2ff;
+    --accent-ink: #0e1220;
+    --chip: #222221;
+    --shadow: none;
+    color-scheme: dark;
+  }
+}
+
+/* ---------- Color tokens (dark): chosen with the toggle ---------- */
+:root[data-theme="dark"] {
+  --bg: #121212;
+  --surface: #1a1a1a;
+  --text: #ecebe8;
+  --muted: #a9a7a1;
+  --faint: #7b7973;
+  --line: #2a2a29;
+  --accent: #7ea2ff;
+  --accent-ink: #0e1220;
+  --chip: #222221;
+  --shadow: none;
+  color-scheme: dark;
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ---------- Headings: serif display type, accent italics ---------- */
+h1,
+h2 {
+  font-family: var(--font-serif), Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+  margin: 0;
+}
+
+h1 em,
+h2 em {
+  color: var(--accent);
+}
+
+/* ---------- Layout helpers ---------- */
+.container {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+}
+
+.skip-link:focus {
+  left: 16px;
+  top: 12px;
+  z-index: 100;
+  background: var(--surface);
+  padding: 8px 12px;
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 560px) {
+  body {
+    font-size: 16px;
+  }
+
+  .container {
+    padding: 0 16px;
+  }
+}

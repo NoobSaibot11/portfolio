@@ -1,0 +1,39 @@
+.hero {
+  padding-top: 112px;
+  padding-bottom: 96px;
+}
+
+.eyebrow {
+  font-family: var(--font-mono), monospace;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 20px;
+}
+
+.title {
+  font-size: clamp(44px, 8vw, 88px);
+  max-width: 14ch;
+}
+
+.lede {
+  max-width: 60ch;
+  font-size: 19px;
+  color: var(--muted);
+  margin: 28px 0 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 36px;
+}
+
+@media (max-width: 560px) {
+  .hero {
+    padding-top: 72px;
+    padding-bottom: 64px;
+  }
+}

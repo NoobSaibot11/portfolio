@@ -1,0 +1,24 @@
+.contact {
+  padding-top: 96px;
+  padding-bottom: 112px;
+  border-top: 1px solid var(--line);
+}
+
+.title {
+  font-size: clamp(40px, 7vw, 72px);
+  max-width: 16ch;
+}
+
+.text {
+  color: var(--muted);
+  margin: 20px 0 28px;
+}
+
+.links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
