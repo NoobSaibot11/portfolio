@@ -1,6 +1,112 @@
 .hero {
-  padding-top: 112px;
-  padding-bottom: 96px;
+  position: relative;
+  isolation: isolate;
+  /* clip (not hidden) so this isn't a scroll container for the scroll-driven reveals */
+  overflow: clip;
+}
+
+/* ---------- Background ---------- */
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.glow {
+  position: absolute;
+  border-radius: 50%;
+  opacity: var(--glow-strength);
+}
+
+.glowA {
+  width: 640px;
+  height: 640px;
+  right: -120px;
+  top: -40px;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 55%, transparent) 0%, transparent 65%);
+  animation: driftA 18s ease-in-out infinite alternate;
+}
+
+.glowB {
+  width: 520px;
+  height: 520px;
+  right: 280px;
+  top: 300px;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent-2) 50%, transparent) 0%, transparent 65%);
+  animation: driftB 22s ease-in-out infinite alternate;
+}
+
+@keyframes driftA {
+  to {
+    transform: translate(-80px, 60px) scale(1.1);
+  }
+}
+
+@keyframes driftB {
+  to {
+    transform: translate(90px, -50px) scale(0.92);
+  }
+}
+
+/* ---------- Layout ---------- */
+
+.inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+  padding-top: 72px;
+  padding-bottom: 72px;
+  min-height: min(820px, calc(100svh - 64px));
+}
+
+.visual {
+  width: 100%;
+  max-width: 580px;
+  justify-self: end;
+}
+
+/* ---------- Copy ---------- */
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 22px;
+  padding: 6px 14px 6px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+  backdrop-filter: blur(8px);
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--success);
+}
+
+.dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--success);
+  animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes ping {
+  75%,
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
 }
 
 .eyebrow {
@@ -9,16 +115,50 @@
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--muted);
-  margin: 0 0 20px;
+  margin: 0 0 18px;
 }
 
 .title {
-  font-size: clamp(44px, 8vw, 88px);
-  max-width: 14ch;
+  font-size: clamp(46px, 6.4vw, 84px);
+  text-wrap: balance;
+}
+
+/* Kinetic headline: each word rises from behind its own mask */
+.mask {
+  display: inline-block;
+  overflow: clip;
+  vertical-align: top;
+  /* room for descenders and the italic overhang */
+  padding: 0 0.08em 0.14em 0;
+  margin: 0 -0.08em -0.14em 0;
+}
+
+.word {
+  display: inline-block;
+  animation: rise 0.95s cubic-bezier(0.2, 0.75, 0.1, 1) both;
+  animation-delay: calc(120ms + var(--i) * 70ms);
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(110%) rotate(4deg);
+  }
+  to {
+    transform: none;
+  }
+}
+
+.accent {
+  font-style: italic;
+  padding-right: 0.06em;
+  background: linear-gradient(100deg, var(--accent) 0%, var(--accent-2) 55%, var(--accent-3) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .lede {
-  max-width: 60ch;
+  max-width: 56ch;
   font-size: 19px;
   color: var(--muted);
   margin: 28px 0 0;
@@ -31,9 +171,71 @@
   margin-top: 36px;
 }
 
+/* Copy that fades in after the headline */
+.fadeUp {
+  animation: fadeUp 0.8s cubic-bezier(0.2, 0.75, 0.1, 1) both;
+  animation-delay: 0.55s;
+}
+
+.status.fadeUp,
+.eyebrow.fadeUp {
+  animation-delay: 0.05s;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .word,
+  .fadeUp,
+  .glowA,
+  .glowB,
+  .dot::after {
+    animation: none;
+  }
+}
+
+/* ---------- Smaller screens ---------- */
+
+@media (max-width: 900px) {
+  .inner {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    padding-top: 56px;
+    gap: 8px;
+  }
+
+  .visual {
+    justify-self: center;
+    max-width: 520px;
+  }
+
+  .glowA {
+    right: -260px;
+    top: 320px;
+  }
+
+  .glowB {
+    right: 40px;
+    top: 620px;
+  }
+}
+
 @media (max-width: 560px) {
-  .hero {
-    padding-top: 72px;
-    padding-bottom: 64px;
+  .inner {
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+
+  .lede {
+    font-size: 17.5px;
   }
 }

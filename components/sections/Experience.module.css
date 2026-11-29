@@ -1,19 +1,46 @@
+.timeline {
+  position: relative;
+}
+
+/* The vertical line the timeline nodes sit on */
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 8px;
+  bottom: 8px;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--accent), color-mix(in srgb, var(--accent-2) 60%, transparent) 70%, transparent);
+  opacity: 0.6;
+}
+
 .row {
   display: grid;
-  grid-template-columns: 260px 1fr;
-  gap: 48px;
+  grid-template-columns: 280px 1fr;
+  gap: 40px;
 }
 
 .row + .row {
   margin-top: 56px;
-  padding-top: 48px;
-  border-top: 1px dashed var(--line);
 }
 
 .meta {
   position: sticky;
   top: 96px;
   align-self: start;
+  padding-left: 30px;
+}
+
+.node {
+  position: absolute;
+  left: 0;
+  top: 5px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--accent);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 16%, transparent);
 }
 
 .meta h3 {
@@ -39,11 +66,15 @@
 
 .entries {
   display: grid;
-  gap: 36px;
+  gap: 20px;
+}
+
+.entriesGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .entry h4 {
-  font-size: 18px;
+  font-size: 18.5px;
   font-weight: 600;
   margin: 0;
 }
@@ -53,27 +84,46 @@
   font-style: italic;
   font-size: 19px;
   color: var(--muted);
-  margin: 2px 0 14px;
+  margin: 2px 0 16px;
 }
 
-/* Space between the bullet list and the tech chips below it. */
+/* Space between the bullet list and the tech chips below it */
 .entry > ul + ul {
-  margin-top: 16px;
+  margin-top: 18px;
 }
 
 .text {
   color: var(--muted);
   font-size: 15.5px;
-  margin: 6px 0 0;
+  margin: 8px 0 0;
 }
 
-@media (max-width: 860px) {
+@media (max-width: 900px) {
   .row {
     grid-template-columns: 1fr;
-    gap: 28px;
+    gap: 20px;
   }
 
   .meta {
-    position: static;
+    position: relative;
+    top: 0;
+  }
+
+  .entries {
+    padding-left: 30px;
+  }
+
+  .entriesGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .entries {
+    padding-left: 0;
+  }
+
+  .timeline::before {
+    display: none;
   }
 }

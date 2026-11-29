@@ -1,17 +1,58 @@
 .contact {
-  padding-top: 96px;
+  padding-top: 72px;
   padding-bottom: 112px;
-  border-top: 1px solid var(--line);
+}
+
+.panel {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding: 72px 56px;
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background: color-mix(in srgb, var(--surface) 80%, transparent);
+}
+
+/* Interactive grid sits above the color glow, below the text */
+.grid {
+  z-index: -1;
+}
+
+/* Color glow; leans toward the cursor (--mx / --my from SpotlightTracker) */
+.glow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: calc(var(--glow-strength) + 0.15);
+  background:
+    radial-gradient(520px circle at var(--mx, 82%) var(--my, 10%), color-mix(in srgb, var(--accent) 40%, transparent), transparent 60%),
+    radial-gradient(460px circle at 100% 100%, color-mix(in srgb, var(--accent-2) 35%, transparent), transparent 60%);
+  transition: background-position 0.3s ease;
+}
+
+.index {
+  margin: 0 0 18px;
+  font-family: var(--font-mono), monospace;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+
+.index span {
+  color: var(--faint);
+  text-transform: uppercase;
 }
 
 .title {
-  font-size: clamp(40px, 7vw, 72px);
-  max-width: 16ch;
+  font-size: clamp(44px, 7vw, 84px);
+  max-width: 18ch;
+  text-wrap: balance;
 }
 
 .text {
   color: var(--muted);
-  margin: 20px 0 28px;
+  font-size: 18px;
+  margin: 24px 0 32px;
 }
 
 .links {
@@ -21,4 +62,16 @@
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
+}
+
+@media (max-width: 560px) {
+  .contact {
+    padding-top: 48px;
+    padding-bottom: 72px;
+  }
+
+  .panel {
+    padding: 44px 22px;
+    border-radius: 22px;
+  }
 }

@@ -7,6 +7,7 @@ export function Projects() {
   return (
     <Section
       id="work"
+      index="02"
       title="Selected projects"
       description="Two systems, each built around one hard guarantee — and the tests that prove it."
     >

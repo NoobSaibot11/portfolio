@@ -15,6 +15,9 @@ export function Header() {
       <div className={`container ${styles.inner}`}>
         <a href="#top" className={styles.wordmark}>
           {profile.shortName}
+          <span className={styles.wordmarkDot} aria-hidden="true">
+            .
+          </span>
         </a>
         <nav className={styles.nav} aria-label="Sections">
           {navItems.map((item) => (
@@ -25,6 +28,8 @@ export function Header() {
         </nav>
         <ThemeToggle />
       </div>
+      {/* Reading progress, driven by the page scroll in CSS */}
+      <span className={styles.progress} aria-hidden="true" />
     </header>
   );
 }

@@ -5,6 +5,8 @@ export type Profile = {
   shortName: string;
   role: string;
   location: string;
+  /** Short "open to work" line shown in the pill above the headline. Empty hides it. */
+  availability: string;
   headline: string;
   intro: string;
   about: string[];
@@ -59,3 +61,23 @@ export type Education = {
 };
 
 export type SkillGroup = { group: string; items: string[] };
+
+/** One layer of the 3D stack diagram in the hero. */
+export type StackLayer = { name: string; tech: string };
+
+export type StackDiagram = {
+  /** Drawn top to bottom. */
+  layers: StackLayer[];
+  /** The floating node that talks to the API layer. */
+  ai: StackLayer;
+};
+
+/** A headline number in the About section; it counts up when scrolled into view. */
+export type Highlight = {
+  value: number;
+  decimals?: number;
+  prefix?: string;
+  suffix?: string;
+  label: string;
+  detail: string;
+};

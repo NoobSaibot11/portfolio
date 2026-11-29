@@ -8,6 +8,7 @@ export const profile: Profile = {
   shortName: "Majahar",
   role: "Backend · Full-Stack · AI Developer",
   location: "Pune, India",
+  availability: "Open to backend, full-stack & AI roles",
   headline: "I build backends that stay correct under load.",
   intro:
     "From React and Next.js front ends down to transactional APIs, gRPC services and AI retrieval pipelines, in TypeScript and Java. I care about the parts users never see: data that can't drift, errors with one shape, and numbers that prove a design choice.",

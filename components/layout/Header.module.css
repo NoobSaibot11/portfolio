@@ -2,9 +2,9 @@
   position: sticky;
   top: 0;
   z-index: 10;
-  background: color-mix(in srgb, var(--bg) 85%, transparent);
-  backdrop-filter: saturate(180%) blur(12px);
-  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
+  backdrop-filter: saturate(180%) blur(14px);
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
 }
 
 .inner {
@@ -16,24 +16,77 @@
 
 .wordmark {
   font-family: var(--font-serif), Georgia, serif;
-  font-size: 24px;
+  font-size: 26px;
   text-decoration: none;
   margin-right: auto;
 }
 
+.wordmarkDot {
+  background: linear-gradient(100deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
 .nav {
   display: flex;
-  gap: 24px;
+  gap: 28px;
 }
 
 .nav a {
+  position: relative;
   color: var(--muted);
   text-decoration: none;
   font-size: 15px;
+  transition: color 0.2s ease;
+}
+
+/* Underline that grows from the left on hover */
+.nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 1.5px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
 }
 
 .nav a:hover {
   color: var(--text);
+}
+
+.nav a:hover::after {
+  transform: scaleX(1);
+}
+
+/* Thin gradient bar along the bottom of the header that fills as you scroll */
+.progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+
+@supports (animation-timeline: scroll()) {
+  .progress {
+    animation: fill linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+
+@keyframes fill {
+  to {
+    transform: scaleX(1);
+  }
 }
 
 /* Phones: the four links don't fit next to the name, so hide them. */

@@ -1,4 +1,10 @@
 .list {
   display: grid;
-  gap: 88px;
+  gap: 120px;
+}
+
+@media (max-width: 900px) {
+  .list {
+    gap: 88px;
+  }
 }
