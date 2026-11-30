@@ -1,44 +1,58 @@
 import { education, highlights, profile } from "@/content";
-import { Section } from "@/components/ui/Section";
-import { Card } from "@/components/ui/Card";
+import { Panel } from "@/components/ui/Panel";
+import { SectionLabel } from "@/components/ui/SectionLabel";
+import { SplitWords } from "@/components/ui/SplitWords";
 import { CountUp } from "@/components/effects/CountUp";
 import styles from "./About.module.css";
 
+/** Station 6 (the galaxy). Bio, education and headline numbers on the right; the galaxy on the left. */
 export function About() {
   return (
-    <Section id="about" index="04" title="About" description="The short version, and the numbers.">
-      <div className={styles.bento}>
-        <Card className={`${styles.bio} ${styles.span3}`}>
-          <h3 className={styles.label}>Who I am</h3>
-          {profile.about.map((para) => (
-            <p key={para}>{para}</p>
-          ))}
-        </Card>
+    <section id="about" className={styles.section} data-station="galaxy" aria-labelledby="about-title">
+      <div className="container">
+        <div className={styles.column}>
+          <SectionLabel index="04" text="About" />
+          <h2 id="about-title" className={styles.title}>
+            <SplitWords text="The short version" accent={1} />
+          </h2>
 
-        <Card className={styles.education}>
-          <h3 className={styles.label}>Education</h3>
-          {education.map((e) => (
-            <div key={e.degree}>
-              <p className={styles.degree}>{e.degree}</p>
-              <p className={styles.school}>
-                {e.school}, {e.location}
-              </p>
-              <p className={styles.eduMeta}>{e.year}</p>
-              <p className={styles.grade}>{e.detail}</p>
-            </div>
-          ))}
-        </Card>
+          <div className={styles.bento}>
+            <Panel className={styles.wide}>
+              <h3 className={styles.label}>Who I am</h3>
+              {profile.about.map((para) => (
+                <p key={para} className={styles.bio}>
+                  {para}
+                </p>
+              ))}
+            </Panel>
 
-        {highlights.map((h) => (
-          <Card key={h.label} className={styles.stat}>
-            <p className={styles.statValue}>
-              <CountUp value={h.value} decimals={h.decimals} prefix={h.prefix} suffix={h.suffix} />
-            </p>
-            <p className={styles.statLabel}>{h.label}</p>
-            <p className={styles.statDetail}>{h.detail}</p>
-          </Card>
-        ))}
+            {highlights.map((h) => (
+              <Panel key={h.label} className={styles.stat}>
+                <p className={styles.value}>
+                  <CountUp value={h.value} decimals={h.decimals} prefix={h.prefix} suffix={h.suffix} />
+                </p>
+                <p className={styles.statLabel}>{h.label}</p>
+                <p className={styles.statDetail}>{h.detail}</p>
+              </Panel>
+            ))}
+
+            <Panel className={`${styles.wide} ${styles.edu}`}>
+              <h3 className={styles.label}>Education</h3>
+              {education.map((e) => (
+                <div key={e.degree} className={styles.eduRow}>
+                  <div>
+                    <p className={styles.degree}>{e.degree}</p>
+                    <p className={styles.school}>
+                      {e.school}, {e.location} · {e.year}
+                    </p>
+                  </div>
+                  <p className={styles.grade}>{e.detail}</p>
+                </div>
+              ))}
+            </Panel>
+          </div>
+        </div>
       </div>
-    </Section>
+    </section>
   );
 }

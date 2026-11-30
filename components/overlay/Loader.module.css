@@ -1,0 +1,84 @@
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  place-items: center;
+  background:
+    radial-gradient(circle at 50% 50%, rgb(126 162 255 / 0.12), transparent 55%),
+    var(--bg);
+  transition:
+    opacity 0.9s ease,
+    visibility 0.9s;
+}
+
+/* Only when JS runs; without it the page shows straight away */
+:global(.js) .loader {
+  display: grid;
+}
+
+.loader[data-done] {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.center {
+  width: min(320px, 80vw);
+  text-align: center;
+}
+
+.name {
+  margin: 0 0 18px;
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 34px;
+  letter-spacing: 0.01em;
+}
+
+.status {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 0 10px;
+  font-family: var(--font-mono), monospace;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.label::after {
+  content: "…";
+  animation: blink 1.2s steps(2, end) infinite;
+}
+
+.count {
+  color: var(--accent-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.track {
+  display: block;
+  height: 2px;
+  border-radius: 2px;
+  background: rgb(255 255 255 / 0.08);
+  overflow: hidden;
+}
+
+.bar {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .label::after {
+    animation: none;
+  }
+}

@@ -1,78 +1,29 @@
 /*
-  Global styles: color tokens, base elements, the page container and the
-  site-wide effects (scroll reveal, spotlight vars, grain texture).
+  Global styles: colour tokens (deep-space, dark only), base elements, layout helpers,
+  the scroll-reveal states and the CSS starfield shown before/without WebGL.
   Each component keeps its own styles in a *.module.css file next to it.
 */
 
-/* ---------- Color tokens (light) ---------- */
 :root {
-  --bg: #fbfaf7;
-  --surface: #ffffff;
-  --text: #1a1a1a;
-  --muted: #5f5d58;
-  --faint: #8c8a84;
-  --line: #e7e4dd;
-  --accent: #2f5bd3;
-  --accent-2: #7c4dff;
-  --accent-3: #0891b2;
-  --accent-ink: #ffffff;
-  --warm: #f59e0b;
-  --success: #16a34a;
-  --chip: #f1efe9;
-  --glow-strength: 0.32;
-  --noise-opacity: 0.035;
-  --shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px rgb(0 0 0 / 0.05);
-  --shadow-lg: 0 2px 4px rgb(0 0 0 / 0.04), 0 22px 48px rgb(24 32 64 / 0.12);
-  color-scheme: light;
-}
-
-/* ---------- Color tokens (dark): system setting, unless the toggle chose light ---------- */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0f1013;
-    --surface: #17181c;
-    --text: #ecebe8;
-    --muted: #a9a7a1;
-    --faint: #7b7973;
-    --line: #2a2b2f;
-    --accent: #7ea2ff;
-    --accent-2: #b39dff;
-    --accent-3: #5eead4;
-    --accent-ink: #0e1220;
-    --warm: #fbbf24;
-    --success: #4ade80;
-    --chip: #222327;
-    --glow-strength: 0.55;
-    --noise-opacity: 0.05;
-    --shadow: none;
-    --shadow-lg: 0 24px 60px rgb(0 0 0 / 0.5);
-    color-scheme: dark;
-  }
-}
-
-/* ---------- Color tokens (dark): chosen with the toggle ---------- */
-:root[data-theme="dark"] {
-  --bg: #0f1013;
-  --surface: #17181c;
-  --text: #ecebe8;
-  --muted: #a9a7a1;
-  --faint: #7b7973;
-  --line: #2a2b2f;
+  --bg: #04050a;
+  --text: #e9ecf5;
+  --muted: #a3abc0;
+  --faint: #636b82;
   --accent: #7ea2ff;
   --accent-2: #b39dff;
   --accent-3: #5eead4;
-  --accent-ink: #0e1220;
   --warm: #fbbf24;
   --success: #4ade80;
-  --chip: #222327;
-  --glow-strength: 0.55;
-  --noise-opacity: 0.05;
-  --shadow: none;
-  --shadow-lg: 0 24px 60px rgb(0 0 0 / 0.5);
+  --chip: rgb(255 255 255 / 0.06);
+  --line: rgb(255 255 255 / 0.09);
+  --glass: rgb(9 11 22 / 0.58);
+  --glass-strong: rgb(12 14 28 / 0.72);
+  --glass-border: rgb(255 255 255 / 0.09);
+  --surface: #0c0e18;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.3);
   color-scheme: dark;
 }
 
-/* ---------- Base ---------- */
 *,
 *::before,
 *::after {
@@ -80,40 +31,40 @@
 }
 
 html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 80px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
+  scroll-padding-top: 90px;
+  background: var(--bg);
 }
 
 body {
   margin: 0;
-  background: var(--bg);
   color: var(--text);
   font-family: var(--font-sans), system-ui, sans-serif;
   font-size: 17px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  /* Starfield and nebula glow shown until (or instead of) the 3D canvas */
+  background:
+    radial-gradient(1px 1px at 12% 18%, rgb(255 255 255 / 0.5) 50%, transparent 51%),
+    radial-gradient(1px 1px at 72% 34%, rgb(207 224 255 / 0.5) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 42% 72%, rgb(255 255 255 / 0.45) 50%, transparent 51%),
+    radial-gradient(1px 1px at 88% 82%, rgb(179 157 255 / 0.5) 50%, transparent 51%),
+    radial-gradient(1px 1px at 26% 56%, rgb(255 255 255 / 0.5) 50%, transparent 51%),
+    radial-gradient(1px 1px at 60% 12%, rgb(255 255 255 / 0.5) 50%, transparent 51%),
+    radial-gradient(ellipse 60% 50% at 75% 40%, rgb(126 162 255 / 0.14), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 20% 80%, rgb(179 157 255 / 0.1), transparent 70%),
+    var(--bg);
+  background-attachment: fixed;
+  background-size: 420px 420px, 380px 380px, 520px 520px, 460px 460px, 300px 300px, 340px 340px, auto, auto, auto;
 }
 
-/* Fine film grain over the whole page for a bit of texture */
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 50;
-  pointer-events: none;
-  opacity: var(--noise-opacity);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+main {
+  position: relative;
+  z-index: 1;
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--accent) 28%, transparent);
+  background: rgb(94 234 212 / 0.3);
 }
 
 img,
@@ -128,37 +79,38 @@ a {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent-3);
   outline-offset: 3px;
   border-radius: 4px;
 }
 
-/* ---------- Headings: serif display type, accent italics ---------- */
 h1,
 h2 {
   font-family: var(--font-serif), Georgia, serif;
   font-weight: 400;
   letter-spacing: -0.01em;
-  line-height: 1.05;
+  line-height: 1.04;
   margin: 0;
-}
-
-h1 em,
-h2 em {
-  font-style: italic;
-  background: linear-gradient(100deg, var(--accent), var(--accent-2) 60%, var(--accent-3));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  padding-right: 0.06em;
 }
 
 /* ---------- Layout helpers ---------- */
 .container {
   width: 100%;
-  max-width: 1160px;
+  max-width: 1240px;
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 clamp(16px, 5vw, 64px);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .skip-link {
@@ -169,42 +121,55 @@ h2 em {
 .skip-link:focus {
   left: 16px;
   top: 12px;
-  z-index: 100;
-  background: var(--surface);
+  z-index: 200;
   padding: 8px 12px;
+  background: var(--surface);
+}
+
+/* Custom cursor replaces the system one (mouse only; see Cursor.tsx) */
+html.custom-cursor,
+html.custom-cursor a,
+html.custom-cursor button {
+  cursor: none;
 }
 
 /* ---------- Scroll reveal ----------
-   Anything marked data-reveal fades and rises as it scrolls into view. Runs in CSS on the
-   compositor; browsers without scroll-driven animations (or with reduced motion) just show it. */
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    [data-reveal] {
-      animation: reveal linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 24%;
-    }
-  }
+   Elements marked data-reveal fade and rise when RevealObserver marks them data-inview.
+   Hidden only when JS runs, so nothing stays invisible without it. */
+.js [data-reveal]:not([data-immediate]) {
+  opacity: 0;
+  translate: 0 28px;
+  transition:
+    opacity 0.9s ease,
+    translate 0.9s cubic-bezier(0.2, 0.75, 0.1, 1);
 }
 
-@keyframes reveal {
-  from {
-    opacity: 0;
-    transform: translateY(36px) scale(0.98);
+.js [data-reveal][data-inview] {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* Word-split headings handle their own entrance */
+.js h1 [data-reveal],
+.js h2 [data-reveal] {
+  opacity: 1;
+  translate: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
-  to {
+
+  .js [data-reveal]:not([data-immediate]) {
     opacity: 1;
-    transform: none;
+    translate: none;
+    transition: none;
   }
 }
 
-/* ---------- Phones ---------- */
 @media (max-width: 560px) {
   body {
     font-size: 16px;
-  }
-
-  .container {
-    padding: 0 16px;
   }
 }

@@ -1,0 +1,20 @@
+.label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 18px;
+  font-family: var(--font-mono), monospace;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+}
+
+.index {
+  color: var(--accent-3);
+}
+
+.rule {
+  width: 36px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--accent-3), transparent);
+}

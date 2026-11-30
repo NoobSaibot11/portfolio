@@ -1,100 +1,42 @@
-.contact {
-  padding-top: 72px;
-  padding-bottom: 112px;
-}
-
-/* Text on the left, globe on the right */
-.panel {
+.section {
   position: relative;
-  isolation: isolate;
-  overflow: clip;
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  min-height: 100svh;
+  display: flex;
   align-items: center;
-  gap: 24px;
-  padding: 56px;
-  border: 1px solid var(--line);
-  border-radius: 28px;
-  background: color-mix(in srgb, var(--surface) 80%, transparent);
+  padding: 24vh 0 16vh;
 }
 
-/* Interactive grid sits above the color glow, below the text */
-.grid {
-  z-index: -1;
-}
-
-/* Color glow; leans toward the cursor (--mx / --my from SpotlightTracker) */
-.glow {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  opacity: calc(var(--glow-strength) + 0.15);
-  background:
-    radial-gradient(520px circle at var(--mx, 82%) var(--my, 10%), color-mix(in srgb, var(--accent) 40%, transparent), transparent 60%),
-    radial-gradient(460px circle at 100% 100%, color-mix(in srgb, var(--accent-2) 35%, transparent), transparent 60%);
-}
-
-.visual {
-  width: 100%;
-  max-width: 480px;
-  justify-self: end;
-}
-
-.index {
-  margin: 0 0 18px;
-  font-family: var(--font-mono), monospace;
-  font-size: 13px;
-  letter-spacing: 0.06em;
-  color: var(--accent);
-}
-
-.index span {
-  color: var(--faint);
-  text-transform: uppercase;
+/* Copy on the left; Earth shows on the right */
+.column {
+  width: min(600px, 100%);
 }
 
 .title {
-  font-size: clamp(44px, 6vw, 80px);
-  max-width: 14ch;
+  font-size: clamp(44px, 6vw, 84px);
   text-wrap: balance;
+  text-shadow: 0 4px 40px rgb(0 0 0 / 0.6);
 }
 
 .text {
+  max-width: 48ch;
+  margin: 24px 0 32px;
   color: var(--muted);
   font-size: 18px;
-  max-width: 46ch;
-  margin: 24px 0 32px;
 }
 
 .links {
-  list-style: none;
-  padding: 0;
-  margin: 0;
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-@media (max-width: 900px) {
-  .panel {
-    grid-template-columns: 1fr;
-    gap: 8px;
-  }
-
-  .visual {
-    justify-self: center;
-    max-width: 400px;
-  }
-}
-
-@media (max-width: 560px) {
-  .contact {
-    padding-top: 48px;
-    padding-bottom: 72px;
-  }
-
-  .panel {
-    padding: 40px 22px 24px;
-    border-radius: 22px;
+/* Portrait or very narrow: Earth sits at the top, text below (matches world.ts) */
+@media (max-aspect-ratio: 9/10), (max-width: 640px) {
+  .section {
+    align-items: flex-end;
+    padding-top: 46svh;
   }
 }

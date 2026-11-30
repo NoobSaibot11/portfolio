@@ -60,7 +60,7 @@ export type Education = {
   detail: string;
 };
 
-/** Particle shapes the Toolkit section can morph into. */
+/** Constellation shapes the Toolkit section can morph into. */
 export type ToolkitShape = "server" | "database" | "neural" | "code" | "loop";
 
 export type SkillGroup = {
@@ -79,16 +79,6 @@ export type GlobeContent = {
   home: GlobePlace;
   /** Places linked to home by an animated arc. */
   links: GlobePlace[];
-};
-
-/** One layer of the 3D stack diagram in the hero. */
-export type StackLayer = { name: string; tech: string };
-
-export type StackDiagram = {
-  /** Drawn top to bottom. */
-  layers: StackLayer[];
-  /** The floating node that talks to the API layer. */
-  ai: StackLayer;
 };
 
 /** A headline number in the About section; it counts up when scrolled into view. */

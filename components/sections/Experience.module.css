@@ -1,90 +1,89 @@
-.timeline {
+.section {
   position: relative;
+  padding: 30vh 0 24vh;
 }
 
-/* The vertical line the timeline nodes sit on */
-.timeline::before {
-  content: "";
-  position: absolute;
-  left: 5px;
-  top: 8px;
-  bottom: 8px;
-  width: 1px;
-  background: linear-gradient(to bottom, var(--accent), color-mix(in srgb, var(--accent-2) 60%, transparent) 70%, transparent);
-  opacity: 0.6;
+/* Copy on the right; the star system shows on the left */
+.column {
+  width: min(560px, 100%);
+  margin-left: auto;
 }
 
-.row {
-  display: grid;
-  grid-template-columns: 280px 1fr;
-  gap: 40px;
+.title {
+  font-size: clamp(40px, 5vw, 64px);
+  text-wrap: balance;
 }
 
-.row + .row {
-  margin-top: 56px;
+.intro {
+  margin: 18px 0 40px;
+  color: var(--muted);
+  font-size: 17.5px;
 }
 
-.meta {
-  position: sticky;
-  top: 96px;
-  align-self: start;
-  padding-left: 30px;
+.job + .job {
+  margin-top: 48px;
 }
 
-.node {
-  position: absolute;
-  left: 0;
-  top: 5px;
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  background: var(--bg);
-  border: 2px solid var(--accent);
-  box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 16%, transparent);
-}
-
-.meta h3 {
-  font-size: 24px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
-  margin: 0;
+.company {
+  margin-bottom: 18px;
 }
 
 .period {
+  margin: 0 0 4px;
   font-family: var(--font-mono), monospace;
-  font-size: 13px;
+  font-size: 12.5px;
+  letter-spacing: 0.08em;
   color: var(--faint);
-  margin: 0 0 6px;
+}
+
+.company h3 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
 }
 
 .role {
+  margin: 2px 0 0;
   color: var(--muted);
-  margin: 4px 0 0;
-  font-size: 15.5px;
 }
 
-.entries {
-  display: grid;
-  gap: 20px;
+.entry + .entry {
+  margin-top: 16px;
 }
 
-.entriesGrid {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+.planet {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--faint);
 }
 
-.entry h4 {
-  font-size: 18.5px;
-  font-weight: 600;
+.planet span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  box-shadow: 0 0 10px currentColor;
+}
+
+.entry h4,
+.lead h4 {
   margin: 0;
+  font-size: 19px;
+  font-weight: 600;
 }
 
 .context {
+  margin: 2px 0 16px;
   font-family: var(--font-serif), Georgia, serif;
   font-style: italic;
   font-size: 19px;
   color: var(--muted);
-  margin: 2px 0 16px;
 }
 
 /* Space between the bullet list and the tech chips below it */
@@ -92,38 +91,30 @@
   margin-top: 18px;
 }
 
+.subhead {
+  margin: 56px 0 16px;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.lead {
+  display: grid;
+  gap: 14px;
+}
+
 .text {
+  margin: 8px 0 0;
   color: var(--muted);
   font-size: 15.5px;
-  margin: 8px 0 0;
 }
 
-@media (max-width: 900px) {
-  .row {
-    grid-template-columns: 1fr;
-    gap: 20px;
+/* Portrait or very narrow: the 3D sits at the top, text below (matches world.ts) */
+@media (max-aspect-ratio: 9/10), (max-width: 640px) {
+  .column {
+    margin: 0;
   }
 
-  .meta {
-    position: relative;
-    top: 0;
-  }
-
-  .entries {
-    padding-left: 30px;
-  }
-
-  .entriesGrid {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 560px) {
-  .entries {
-    padding-left: 0;
-  }
-
-  .timeline::before {
-    display: none;
+  .section {
+    padding-top: 42svh;
   }
 }

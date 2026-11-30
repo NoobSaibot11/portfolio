@@ -1,70 +1,56 @@
-import { profile, stackDiagram } from "@/content";
+import { profile } from "@/content";
 import { LinkButton } from "@/components/ui/LinkButton";
-import { StackCanvas } from "@/components/three/StackCanvas";
-import { InteractiveGrid } from "@/components/effects/InteractiveGrid";
+import { SplitWords } from "@/components/ui/SplitWords";
+import { Magnetic } from "@/components/effects/Magnetic";
 import styles from "./Hero.module.css";
 
-/** How many words at the end of the headline get the gradient italic treatment. */
-const ACCENT_WORDS = 2;
-
+/** Station 1 (the black hole). Copy on the left; the 3D core sits on the right. */
 export function Hero() {
   const { links } = profile;
-  const words = profile.headline.split(" ");
 
   return (
-    <section id="top" className={styles.hero} data-grid-host>
-      {/* Background: two slow color glows under a grid that reacts to the mouse */}
-      <div className={styles.backdrop} aria-hidden="true">
-        <div className={`${styles.glow} ${styles.glowA}`} />
-        <div className={`${styles.glow} ${styles.glowB}`} />
-        <InteractiveGrid cell={56} focus={[0.72, 0.4]} />
-      </div>
-
+    <section id="top" className={styles.hero} data-station="core" aria-labelledby="hero-title">
       <div className={`container ${styles.inner}`}>
         <div className={styles.copy}>
           {profile.availability && (
-            <p className={`${styles.status} ${styles.fadeUp}`}>
+            <p className={`${styles.status} ${styles.intro}`} style={{ "--d": "0ms" } as React.CSSProperties}>
               <span className={styles.dot} aria-hidden="true" />
               {profile.availability}
             </p>
           )}
-
-          <p className={`${styles.eyebrow} ${styles.fadeUp}`}>
-            {profile.role}
-            {profile.location && <> · {profile.location}</>}
+          <p className={`${styles.eyebrow} ${styles.intro}`} style={{ "--d": "120ms" } as React.CSSProperties}>
+            {profile.role} · {profile.location}
           </p>
-
-          {/* Each word slides up from behind a mask; screen readers get the plain sentence. */}
-          <h1 className={styles.title} aria-label={profile.headline}>
-            {words.map((word, i) => (
-              <span key={`${word}-${i}`} aria-hidden="true">
-                <span className={styles.mask}>
-                  <span
-                    className={`${styles.word} ${i >= words.length - ACCENT_WORDS ? styles.accent : ""}`}
-                    style={{ "--i": i } as React.CSSProperties}
-                  >
-                    {word}
-                  </span>
-                </span>{" "}
-              </span>
-            ))}
+          <h1 id="hero-title" className={styles.title}>
+            <SplitWords text={profile.headline} accent={2} immediate delay={250} />
           </h1>
-
-          <p className={`${styles.lede} ${styles.fadeUp}`}>{profile.intro}</p>
-
-          <div className={`${styles.actions} ${styles.fadeUp}`}>
-            <LinkButton href="#work" variant="primary">
-              See selected work
-            </LinkButton>
-            {links.linkedin && <LinkButton href={links.linkedin}>LinkedIn</LinkButton>}
-            {links.github && <LinkButton href={links.github}>GitHub</LinkButton>}
+          <p className={`${styles.lede} ${styles.intro}`} style={{ "--d": "700ms" } as React.CSSProperties}>
+            {profile.intro}
+          </p>
+          <div className={`${styles.actions} ${styles.intro}`} style={{ "--d": "850ms" } as React.CSSProperties}>
+            <Magnetic>
+              <LinkButton href="#experience" variant="primary">
+                Begin the journey
+              </LinkButton>
+            </Magnetic>
+            {links.linkedin && (
+              <Magnetic>
+                <LinkButton href={links.linkedin}>LinkedIn</LinkButton>
+              </Magnetic>
+            )}
+            {links.github && (
+              <Magnetic>
+                <LinkButton href={links.github}>GitHub</LinkButton>
+              </Magnetic>
+            )}
           </div>
         </div>
-
-        <div className={styles.visual} data-grid-ignore>
-          <StackCanvas diagram={stackDiagram} />
-        </div>
       </div>
+
+      <a href="#experience" className={`${styles.cue} ${styles.intro}`} style={{ "--d": "1200ms" } as React.CSSProperties}>
+        <span>Scroll to fly</span>
+        <span className={styles.cueLine} aria-hidden="true" />
+      </a>
     </section>
   );
 }

@@ -1,191 +1,135 @@
-.card {
-  display: grid;
-  grid-template-columns: 1.05fr 1fr;
-  gap: 56px;
-  align-items: start;
-}
-
-/* Alternate the media side on every second card. */
-.card:nth-child(even) .mediaCol {
-  order: 2;
-}
-
-.mediaCol {
-  position: sticky;
-  top: 104px;
-}
-
-.media {
+.project {
   position: relative;
-  border-radius: 14px;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  box-shadow: var(--shadow-lg);
-  background: #000;
+  padding: 22vh 0 18vh;
 }
 
-/* Gradient ring around the media */
-.media::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 25%, transparent);
+/* Text on one side; the project's planet shows on the other */
+.column {
+  width: min(540px, 100%);
+  display: grid;
+  gap: 16px;
 }
 
-.media video {
-  width: 100%;
-  aspect-ratio: 16 / 9;
+.right {
+  margin-left: auto;
 }
 
-.badge {
-  position: absolute;
-  top: -14px;
-  left: 20px;
-  padding: 5px 12px;
-  border-radius: 999px;
-  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line));
-  background: color-mix(in srgb, var(--surface) 88%, transparent);
-  backdrop-filter: blur(8px);
-  box-shadow: var(--shadow);
-  font-family: var(--font-mono), monospace;
-  font-size: 11.5px;
-  letter-spacing: 0.04em;
-  color: var(--accent);
-  transform: translateZ(48px);
-  pointer-events: none;
-}
-
-/* Big outlined project number */
-.index {
+.number {
+  margin: 0;
   font-family: var(--font-serif), Georgia, serif;
-  font-size: 64px;
+  font-size: 72px;
   line-height: 1;
   color: transparent;
-  -webkit-text-stroke: 1px color-mix(in srgb, var(--accent) 55%, var(--faint));
-  margin: 0 0 10px;
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--accent-3) 70%, transparent);
 }
 
-.body h3 {
-  font-size: 30px;
+.title {
+  margin: -6px 0 0;
+  font-size: clamp(30px, 3.4vw, 42px);
   font-weight: 600;
   letter-spacing: -0.02em;
-  line-height: 1.2;
-  margin: 0;
+  line-height: 1.15;
 }
 
 .tagline {
+  margin: -8px 0 8px;
   font-family: var(--font-serif), Georgia, serif;
   font-style: italic;
-  font-size: 21px;
+  font-size: 22px;
   color: var(--muted);
-  margin: 6px 0 16px;
 }
 
 .summary {
   margin: 0;
 }
 
-/* Space between the highlights list and the tech chips below it. */
-.body > ul + ul {
-  margin-top: 24px;
-}
-
 .metrics {
-  margin: 24px 0;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1px;
-  background: var(--line);
-  border: 1px solid var(--line);
-  border-radius: 14px;
+  margin: 20px 0 0;
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
   overflow: hidden;
+  background: var(--glass-border);
 }
 
 .metrics > div {
-  position: relative;
-  isolation: isolate;
-  background: var(--surface);
-  padding: 16px;
   display: flex;
   flex-direction: column-reverse;
-}
-
-/* Glow under the cursor (--mx / --my from SpotlightTracker) */
-.metrics > div::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: radial-gradient(
-    180px circle at var(--mx, 50%) var(--my, 50%),
-    color-mix(in srgb, var(--accent) 14%, transparent),
-    transparent 70%
-  );
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-
-.metrics > div:hover::before {
-  opacity: 1;
+  padding: 14px;
+  background: rgb(6 8 16 / 0.6);
 }
 
 .metrics dt {
-  font-size: 12.5px;
+  font-size: 12px;
   color: var(--muted);
   line-height: 1.35;
 }
 
 .metrics dd {
   margin: 0 0 4px;
-  font-size: 26px;
+  font-size: 24px;
   font-weight: 600;
   letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
-  background: linear-gradient(100deg, var(--text), color-mix(in srgb, var(--accent) 70%, var(--text)));
+  background: linear-gradient(100deg, #fff, var(--accent-3));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
+.media {
+  margin: 4px 0;
+}
+
+.frame {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  background: #000;
+  box-shadow:
+    0 30px 80px rgb(0 0 0 / 0.55),
+    0 0 0 1px rgb(126 162 255 / 0.15);
+}
+
+.frame video,
+.frame img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+.chips {
+  margin-top: 18px;
+}
+
 .repo {
-  margin-top: 24px;
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  margin-top: 18px;
   font-weight: 500;
-  color: var(--accent);
+  color: var(--accent-3);
   text-decoration: none;
-  border-bottom: 1px solid transparent;
   transition: gap 0.2s ease;
 }
 
 .repo:hover {
-  border-bottom-color: currentColor;
   gap: 10px;
 }
 
-@media (max-width: 900px) {
-  .card {
-    grid-template-columns: 1fr;
-    gap: 32px;
+/* Portrait or very narrow: the 3D sits at the top, text below (matches world.ts) */
+@media (max-aspect-ratio: 9/10), (max-width: 640px) {
+  .right {
+    margin-left: 0;
   }
 
-  .card:nth-child(even) .mediaCol {
-    order: 0;
-  }
-
-  .mediaCol {
-    position: static;
+  .project {
+    padding-top: 40svh;
   }
 }
 
 @media (max-width: 560px) {
-  .index {
-    font-size: 52px;
-  }
-
   .metrics {
     grid-template-columns: 1fr;
   }
@@ -195,9 +139,5 @@
     justify-content: space-between;
     align-items: baseline;
     gap: 12px;
-  }
-
-  .metrics dt {
-    text-align: right;
   }
 }

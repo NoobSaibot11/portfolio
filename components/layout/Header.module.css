@@ -1,56 +1,97 @@
 .header {
-  position: sticky;
+  position: fixed;
   top: 0;
-  z-index: 10;
-  background: color-mix(in srgb, var(--bg) 78%, transparent);
-  backdrop-filter: saturate(180%) blur(14px);
-  border-bottom: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
+  left: 0;
+  right: 0;
+  z-index: 30;
+  background: linear-gradient(to bottom, rgb(4 5 10 / 0.85), rgb(4 5 10 / 0.35) 70%, transparent);
 }
 
 .inner {
   display: flex;
   align-items: center;
   gap: 24px;
-  height: 64px;
+  height: 72px;
 }
 
-.wordmark {
-  font-family: var(--font-serif), Georgia, serif;
-  font-size: 26px;
-  text-decoration: none;
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   margin-right: auto;
+  text-decoration: none;
 }
 
-.wordmarkDot {
-  background: linear-gradient(100deg, var(--accent), var(--accent-2));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+/* Monogram in a ring that slowly turns */
+.mark {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  font-family: var(--font-mono), monospace;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.mark::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  padding: 1px;
+  background: conic-gradient(from 0deg, var(--accent), var(--accent-2), var(--accent-3), var(--accent));
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: turn 8s linear infinite;
+}
+
+@keyframes turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.name {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 22px;
 }
 
 .nav {
   display: flex;
-  gap: 28px;
+  gap: 26px;
 }
 
 .nav a {
   position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
   color: var(--muted);
   text-decoration: none;
-  font-size: 15px;
+  font-size: 14.5px;
   transition: color 0.2s ease;
 }
 
-/* Underline that grows from the left on hover */
+.num {
+  font-family: var(--font-mono), monospace;
+  font-size: 10px;
+  color: var(--accent-3);
+}
+
 .nav a::after {
   content: "";
   position: absolute;
   left: 0;
   right: 0;
-  bottom: -4px;
-  height: 1.5px;
-  border-radius: 2px;
-  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  bottom: -5px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--accent-3), var(--accent-2));
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.25s ease;
@@ -64,12 +105,12 @@
   transform: scaleX(1);
 }
 
-/* Thin gradient bar along the bottom of the header that fills as you scroll */
+/* Thin gradient bar that fills as you scroll */
 .progress {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: -1px;
+  top: 0;
   height: 2px;
   background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
   transform-origin: 0 50%;
@@ -89,8 +130,13 @@
   }
 }
 
-/* Phones: the four links don't fit next to the name, so hide them. */
-@media (max-width: 560px) {
+@media (prefers-reduced-motion: reduce) {
+  .mark::before {
+    animation: none;
+  }
+}
+
+@media (max-width: 900px) {
   .nav {
     display: none;
   }

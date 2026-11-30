@@ -1,82 +1,93 @@
 # Portfolio
 
-Personal portfolio site built with Next.js (App Router), TypeScript and three.js, exported as a static site.
+Personal portfolio built with Next.js (App Router), TypeScript and three.js, exported as a static
+site. The whole page is a scroll-driven journey through deep space: one full-screen 3D scene sits
+behind the content, and scrolling flies the camera from one "station" to the next.
+
+## The journey
+
+| Section | Station | What you see |
+| --- | --- | --- |
+| Hero | Core | A black hole with a swirling particle accretion disk and lensed photon ring |
+| Experience | Orbit | A blue star with a planet per project; the card you're reading lights its planet |
+| Projects · Docs Assistant | Docs | A banded planet ringed by orbiting pages that fire citation beams into it |
+| Projects · Stock Shop | Stock | A grid planet with a belt of inventory cubes; two orders race for one cube |
+| Toolkit | Constellation | ~12k stars morphing into a shape per skill group as you scroll |
+| About | Galaxy | A spiral galaxy turning faster near its core |
+| Contact | Earth | A dotted Earth with a glowing arc from Pune to the US |
+
+Around them: twinkling stars, nebula clouds, shooting stars, and dust that stretches into warp
+streaks when you scroll fast. On top: a loading screen, a custom cursor, a flight map on the
+right (click a stop to fly there), decoding section labels, word-by-word headings and magnetic
+buttons.
 
 ## Project structure
 
 ```
 app/
-  layout.tsx            fonts, page metadata, theme script
-  page.tsx              puts the sections together in order
-  globals.css           color tokens (light/dark), base styles, scroll reveal, grain
+  layout.tsx            fonts, page metadata, the "js" class for entrance animations
+  page.tsx              the 3D canvas, overlays, and the sections in order
+  globals.css           colour tokens (dark), base styles, scroll reveal, CSS starfield fallback
 
 components/
-  layout/               parts on every page
-    Header.tsx          sticky top bar with nav and scroll progress bar
-    Footer.tsx
-    ThemeToggle.tsx     light/dark switch (client component)
-  sections/             one file per page section, in page order
-    Hero.tsx            animated headline, interactive grid, 3D diagram
-    TechMarquee.tsx     scrolling band of technologies
-    Experience.tsx      timeline of cards
-    Projects.tsx        list of ProjectCard
-    ProjectCard.tsx     tilting demo video, metrics, highlights, stack
-    Toolkit.tsx         skill groups beside the particle morph
-    ToolkitSteps.tsx    scroll tracking that drives the morph (client component)
-    About.tsx           bento grid: bio, education, numbers
-    Contact.tsx         contact links beside the globe
-  three/                three.js scenes, each loaded only when needed
-    StackCanvas.tsx     hero: exploded stack of layers with packets and an AI node
-    stackScene.ts
-    particleMorph.ts    Toolkit: ~14k particles morphing between shapes (GPU shader)
-    GlobeCanvas.tsx     Contact: dotted globe with an animated arc and markers
-    globeScene.ts
+  space/                the 3D world (three.js), loaded after the page renders
+    journey.ts          the flight plan: where each station is and how the camera frames it
+    SpaceCanvas.tsx     fixed canvas + scroll/cursor tracking that drives the world
+    world.ts            renderer, bloom, camera flight, quality fallback
+    background.ts       stars, nebulae, warp streaks, shooting stars
+    shared.ts           palette, GLSL noise, canvas textures (glow, nebula, labels)
+    bus.ts              tiny message bus between the canvas, loader and flight map
+    stations/           one file per station: core, orbits, docsWorld, stockWorld,
+                        constellation (+ shapes), galaxy, earth
+  overlay/              fixed UI on top of the page
+    Loader.tsx          intro screen with real loading progress
+    FlightHud.tsx       journey map (right) and sector/coordinates readout (bottom left)
+    Cursor.tsx          dot + trailing ring cursor (mouse only)
   effects/              small client-side interactions
-    InteractiveGrid.tsx grid that bends toward the cursor, lights a trail, ripples on click
-    gridEffect.ts       the canvas drawing behind InteractiveGrid
-    SpotlightTracker.tsx  feeds the cursor position to [data-spotlight] elements
-    TiltCard.tsx        3D tilt + glare toward the cursor
+    RevealObserver.tsx  fades content in as it scrolls into view
+    ScrambleText.tsx    labels that decode from random characters
+    Magnetic.tsx        buttons that lean toward the cursor
+    TiltCard.tsx        3D tilt + glare on the project videos
     CountUp.tsx         numbers that count up when scrolled into view
-  ui/                   small reusable pieces
-    Section.tsx         numbered section with heading + description
-    Card.tsx            bordered card with cursor glow
-    LinkButton.tsx      pill link (primary / secondary)
-    BulletList.tsx
-    ChipList.tsx
-    ArrowIcon.tsx
+  sections/             one file per page section, in page order (each marks its station
+                        with data-station)
+  layout/               Header (with scroll progress), Footer
+  ui/                   Panel (glass card), SectionLabel, SplitWords, LinkButton, ChipList,
+                        BulletList, ArrowIcon
 
 content/                everything shown on the site — edit these
   profile.ts            name, role, availability, headline, bio, contact links
-  stack.ts              layers shown in the 3D diagram
-  experience.ts         jobs and mentoring
+  experience.ts         jobs and mentoring (project names label the planets)
   projects.ts           featured projects
+  skills.ts             skill groups: blurb, constellation shape, tools
   highlights.ts         headline numbers in the About section
   education.ts
-  skills.ts             skill groups: blurb, particle shape, tools
-  globe.ts              places and arcs on the contact globe
-  types.ts              shapes of the data above
-  index.ts              re-exports everything
+  globe.ts              places and arcs on Earth
+  types.ts, index.ts
 
 public/projects/        project thumbnails and demo videos
 ```
 
 Each component has its styles in a `*.module.css` file beside it.
 
-## Effects and motion
+## Performance and accessibility
 
-- The 3D scenes are decorative: three.js downloads only after the page has rendered, the
-  particles and globe load only as their sections approach, each pauses when off screen, and
-  the page works without them (no WebGL, or a script fails).
-- With **reduce motion** turned on in the OS, the 3D scenes stay still (the particles switch
-  shapes without animating), the headline and reveals don't animate, the tech band stops
-  scrolling, and numbers show their final value.
+- The page content is plain HTML and shows immediately; three.js and the whole 3D world load
+  afterwards as one lazy chunk. Only the station you're at (and the next one while flying) is
+  drawn and animated.
+- Phones and small screens get fewer particles, no bloom and a lower resolution. On any device,
+  if frames stay slow the resolution and then the bloom are turned down automatically.
+- Without WebGL (or if the script fails) a CSS starfield shows behind the same content.
+- With **reduce motion** turned on, the camera jumps between stations instead of flying, nothing
+  spins or drifts, there are no warp streaks, and text appears without animation. The custom
+  cursor and magnetic buttons are off too.
 - Globe land data: Natural Earth via the `world-atlas` package.
 
 ## Edit your details
 
 Change the files in `content/`; the page updates on save. Leave a link empty (`""`) in
-`content/profile.ts` to hide its button. To add a project, add an entry to `content/projects.ts`
-and put its image (and optional video) in `public/projects/`.
+`content/profile.ts` to hide its button. Station positions and camera framing are in
+`components/space/journey.ts`.
 
 ## Run locally
 
@@ -93,5 +104,3 @@ pnpm build        # static site in ./out
 
 - **Vercel**: import the repo; no settings needed.
 - **Netlify / any static host**: build command `pnpm build`, publish directory `out`.
-- **GitHub Pages**: serve `out/`. For a project page (`username.github.io/portfolio`) also set
-  `basePath: "/portfolio"` in `next.config.ts`.

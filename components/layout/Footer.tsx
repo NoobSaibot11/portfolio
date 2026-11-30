@@ -8,7 +8,7 @@ export function Footer() {
         <span>
           © {new Date().getFullYear()} {profile.name}
         </span>
-        <span>Built with Next.js</span>
+        <span>Built with Next.js &amp; Three.js · End of transmission</span>
       </div>
     </footer>
   );

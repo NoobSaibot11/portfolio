@@ -1,7 +1,8 @@
-import { globe, profile } from "@/content";
+import { profile } from "@/content";
 import { LinkButton } from "@/components/ui/LinkButton";
-import { InteractiveGrid } from "@/components/effects/InteractiveGrid";
-import { GlobeCanvas } from "@/components/three/GlobeCanvas";
+import { SectionLabel } from "@/components/ui/SectionLabel";
+import { SplitWords } from "@/components/ui/SplitWords";
+import { Magnetic } from "@/components/effects/Magnetic";
 import styles from "./Contact.module.css";
 
 /** Builds the contact buttons, skipping any link left empty in content/profile.ts. */
@@ -16,44 +17,40 @@ function contactLinks() {
   ].filter((link): link is { label: string; href: string } => Boolean(link));
 }
 
+/** Station 7 (Earth). The last stop: how to get in touch. */
 export function Contact() {
   const [primary, ...rest] = contactLinks();
 
   return (
-    <section id="contact" className={`container ${styles.contact}`} aria-labelledby="contact-title">
-      <div className={styles.panel} data-spotlight data-grid-host data-reveal>
-        <div className={styles.glow} aria-hidden="true" />
-        <InteractiveGrid cell={44} focus={[0.85, 0.05]} className={styles.grid} />
-
-        <div className={styles.copy}>
-          <p className={styles.index} aria-hidden="true">
-            05 <span>/ Contact</span>
-          </p>
+    <section id="contact" className={styles.section} data-station="earth" aria-labelledby="contact-title">
+      <div className="container">
+        <div className={styles.column}>
+          <SectionLabel index="05" text="Contact" />
           <h2 id="contact-title" className={styles.title}>
-            Let&rsquo;s build something <em>reliable.</em>
+            <SplitWords text="Let’s build something reliable." accent={1} />
           </h2>
-          <p className={styles.text}>
-            Open to backend, full-stack and AI engineering roles. Based in {profile.location}; the fastest way to
-            reach me:
+          <p className={styles.text} data-reveal>
+            Open to backend, full-stack and AI engineering roles. Based in {profile.location}, working with a team
+            in the US today. The fastest way to reach me:
           </p>
-          <ul className={styles.links}>
+          <ul className={styles.links} data-reveal>
             {primary && (
               <li>
-                <LinkButton href={primary.href} variant="primary">
-                  {primary.label}
-                </LinkButton>
+                <Magnetic>
+                  <LinkButton href={primary.href} variant="primary">
+                    {primary.label}
+                  </LinkButton>
+                </Magnetic>
               </li>
             )}
             {rest.map((link) => (
               <li key={link.href}>
-                <LinkButton href={link.href}>{link.label}</LinkButton>
+                <Magnetic>
+                  <LinkButton href={link.href}>{link.label}</LinkButton>
+                </Magnetic>
               </li>
             ))}
           </ul>
-        </div>
-
-        <div className={styles.visual} data-grid-ignore>
-          <GlobeCanvas globe={globe} />
         </div>
       </div>
     </section>

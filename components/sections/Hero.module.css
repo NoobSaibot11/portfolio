@@ -1,74 +1,33 @@
 .hero {
   position: relative;
-  isolation: isolate;
-  /* clip (not hidden) so this isn't a scroll container for the scroll-driven reveals */
-  overflow: clip;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
 }
-
-/* ---------- Background ---------- */
-
-.backdrop {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-}
-
-.glow {
-  position: absolute;
-  border-radius: 50%;
-  opacity: var(--glow-strength);
-}
-
-.glowA {
-  width: 640px;
-  height: 640px;
-  right: -120px;
-  top: -40px;
-  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 55%, transparent) 0%, transparent 65%);
-  animation: driftA 18s ease-in-out infinite alternate;
-}
-
-.glowB {
-  width: 520px;
-  height: 520px;
-  right: 280px;
-  top: 300px;
-  background: radial-gradient(circle, color-mix(in srgb, var(--accent-2) 50%, transparent) 0%, transparent 65%);
-  animation: driftB 22s ease-in-out infinite alternate;
-}
-
-@keyframes driftA {
-  to {
-    transform: translate(-80px, 60px) scale(1.1);
-  }
-}
-
-@keyframes driftB {
-  to {
-    transform: translate(90px, -50px) scale(0.92);
-  }
-}
-
-/* ---------- Layout ---------- */
 
 .inner {
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-  align-items: center;
-  gap: 24px;
-  padding-top: 72px;
-  padding-bottom: 72px;
-  min-height: min(820px, calc(100svh - 64px));
+  padding-top: 110px;
+  padding-bottom: 110px;
 }
 
-.visual {
-  width: 100%;
-  max-width: 580px;
-  justify-self: end;
+.copy {
+  max-width: 620px;
 }
 
-/* ---------- Copy ---------- */
+/* Fade-up for the hero copy, played when the loader finishes (html.ready) */
+:global(.js) .intro {
+  opacity: 0;
+  translate: 0 18px;
+  transition:
+    opacity 0.9s ease,
+    translate 0.9s cubic-bezier(0.2, 0.75, 0.1, 1);
+  transition-delay: var(--d, 0ms);
+}
+
+:global(.js.ready) .intro {
+  opacity: 1;
+  translate: 0 0;
+}
 
 .status {
   display: inline-flex;
@@ -76,10 +35,11 @@
   gap: 10px;
   margin: 0 0 22px;
   padding: 6px 14px 6px 11px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--glass-border);
   border-radius: 999px;
-  background: color-mix(in srgb, var(--surface) 70%, transparent);
-  backdrop-filter: blur(8px);
+  background: var(--glass);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   font-size: 13.5px;
   color: var(--muted);
 }
@@ -110,58 +70,27 @@
 }
 
 .eyebrow {
-  font-family: var(--font-mono), monospace;
-  font-size: 13px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--muted);
   margin: 0 0 18px;
+  font-family: var(--font-mono), monospace;
+  font-size: 12.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-3);
 }
 
 .title {
-  font-size: clamp(46px, 6.4vw, 84px);
+  font-size: clamp(50px, 7.2vw, 100px);
+  line-height: 1;
+  text-shadow: 0 4px 40px rgb(0 0 0 / 0.6);
   text-wrap: balance;
 }
 
-/* Kinetic headline: each word rises from behind its own mask */
-.mask {
-  display: inline-block;
-  overflow: clip;
-  vertical-align: top;
-  /* room for descenders and the italic overhang */
-  padding: 0 0.08em 0.14em 0;
-  margin: 0 -0.08em -0.14em 0;
-}
-
-.word {
-  display: inline-block;
-  animation: rise 0.95s cubic-bezier(0.2, 0.75, 0.1, 1) both;
-  animation-delay: calc(120ms + var(--i) * 70ms);
-}
-
-@keyframes rise {
-  from {
-    transform: translateY(110%) rotate(4deg);
-  }
-  to {
-    transform: none;
-  }
-}
-
-.accent {
-  font-style: italic;
-  padding-right: 0.06em;
-  background: linear-gradient(100deg, var(--accent) 0%, var(--accent-2) 55%, var(--accent-3) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
 .lede {
-  max-width: 56ch;
-  font-size: 19px;
-  color: var(--muted);
+  max-width: 54ch;
   margin: 28px 0 0;
+  font-size: 18.5px;
+  color: var(--muted);
+  text-shadow: 0 2px 20px rgb(0 0 0 / 0.8);
 }
 
 .actions {
@@ -171,71 +100,76 @@
   margin-top: 36px;
 }
 
-/* Copy that fades in after the headline */
-.fadeUp {
-  animation: fadeUp 0.8s cubic-bezier(0.2, 0.75, 0.1, 1) both;
-  animation-delay: 0.55s;
+/* "Scroll to fly" with a line that keeps dropping */
+.cue {
+  position: absolute;
+  left: 50%;
+  bottom: 28px;
+  translate: -50% 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--faint);
+  text-decoration: none;
 }
 
-.status.fadeUp,
-.eyebrow.fadeUp {
-  animation-delay: 0.05s;
+:global(.js) .cue {
+  translate: -50% 18px;
 }
 
-@keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
-  }
+:global(.js.ready) .cue {
+  translate: -50% 0;
+}
+
+.cueLine {
+  position: relative;
+  width: 1px;
+  height: 46px;
+  overflow: hidden;
+  background: rgb(255 255 255 / 0.1);
+}
+
+.cueLine::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -50%;
+  width: 1px;
+  height: 50%;
+  background: linear-gradient(to bottom, transparent, var(--accent-3));
+  animation: drop 1.8s ease-in-out infinite;
+}
+
+@keyframes drop {
   to {
-    opacity: 1;
-    transform: none;
+    top: 100%;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .word,
-  .fadeUp,
-  .glowA,
-  .glowB,
-  .dot::after {
+  .dot::after,
+  .cueLine::after {
     animation: none;
   }
 }
 
-/* ---------- Smaller screens ---------- */
+/* Portrait screens: the 3D core sits in the top part; text goes below it */
+@media (max-aspect-ratio: 9/10) {
+  .hero {
+    align-items: flex-end;
+  }
 
-@media (max-width: 900px) {
   .inner {
-    grid-template-columns: 1fr;
-    min-height: 0;
-    padding-top: 56px;
-    gap: 8px;
-  }
-
-  .visual {
-    justify-self: center;
-    max-width: 520px;
-  }
-
-  .glowA {
-    right: -260px;
-    top: 320px;
-  }
-
-  .glowB {
-    right: 40px;
-    top: 620px;
-  }
-}
-
-@media (max-width: 560px) {
-  .inner {
-    padding-top: 40px;
-    padding-bottom: 40px;
+    padding-top: 44svh;
+    padding-bottom: 96px;
   }
 
   .lede {
-    font-size: 17.5px;
+    font-size: 17px;
   }
 }

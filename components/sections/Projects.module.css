@@ -1,10 +1,14 @@
-.list {
-  display: grid;
-  gap: 120px;
+.section {
+  position: relative;
+  padding-top: 18vh;
 }
 
-@media (max-width: 900px) {
-  .list {
-    gap: 88px;
-  }
+.head {
+  margin-bottom: 4vh;
+}
+
+.title {
+  max-width: 16ch;
+  font-size: clamp(40px, 5vw, 64px);
+  text-wrap: balance;
 }

@@ -1,114 +1,115 @@
-/* Bento grid: 4 columns on desktop, 2 on tablets and phones */
+.section {
+  position: relative;
+  padding: 30vh 0 24vh;
+}
+
+/* Copy on the right; the galaxy shows on the left */
+.column {
+  width: min(600px, 100%);
+  margin-left: auto;
+}
+
+.title {
+  margin-bottom: 28px;
+  font-size: clamp(40px, 5vw, 64px);
+}
+
+/* Bento: wide tiles for bio and education, numbers two across */
 .bento {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
 }
 
-.span3 {
-  grid-column: span 3;
+.wide {
+  grid-column: span 2;
 }
 
-/* Small uppercase heading at the top of each tile */
 .label {
+  margin: 0 0 12px;
   font-family: var(--font-mono), monospace;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 500;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--faint);
-  margin: 0 0 14px;
 }
 
-.bio p {
-  margin: 0 0 14px;
-  font-size: 17.5px;
+.bio {
+  margin: 0 0 12px;
+  font-size: 16.5px;
 }
 
-.bio p:last-child {
+.bio:last-child {
   margin-bottom: 0;
 }
 
-.education p {
+.stat p {
+  margin: 0;
+}
+
+.value {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: clamp(44px, 4.4vw, 58px);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  padding-bottom: 6px;
+  background: linear-gradient(100deg, #fff 10%, var(--accent-3) 60%, var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.statLabel {
+  margin-top: 10px !important;
+  font-weight: 600;
+}
+
+.statDetail {
+  margin-top: 2px !important;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.eduRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px 20px;
+}
+
+.eduRow p {
   margin: 0;
 }
 
 .degree {
   font-weight: 600;
-  font-size: 17px;
-  line-height: 1.35;
 }
 
 .school {
+  margin-top: 4px !important;
   color: var(--muted);
-  font-size: 15px;
-  margin-top: 6px !important;
-}
-
-.eduMeta {
-  font-family: var(--font-mono), monospace;
-  font-size: 13px;
-  color: var(--faint);
-  margin-top: 14px !important;
+  font-size: 14.5px;
 }
 
 .grade {
   font-family: var(--font-serif), Georgia, serif;
-  font-size: 34px;
+  font-size: 30px;
   line-height: 1.1;
-  margin-top: 2px !important;
   background: linear-gradient(100deg, var(--accent), var(--accent-2));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-/* Headline numbers */
-.stat p {
-  margin: 0;
-}
-
-.statValue {
-  font-family: var(--font-serif), Georgia, serif;
-  font-size: clamp(44px, 4.6vw, 58px);
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-  background: linear-gradient(100deg, var(--accent), var(--accent-2) 70%, var(--accent-3));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  padding-bottom: 6px;
-}
-
-.statLabel {
-  font-weight: 600;
-  margin-top: 10px !important;
-}
-
-.statDetail {
-  color: var(--muted);
-  font-size: 14px;
-  margin-top: 2px !important;
-}
-
-@media (max-width: 900px) {
-  .bento {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+/* Portrait or very narrow: the galaxy sits at the top, text below (matches world.ts) */
+@media (max-aspect-ratio: 9/10), (max-width: 640px) {
+  .section {
+    padding-top: 40svh;
   }
 
-  .span3,
-  .education {
-    grid-column: span 2;
-  }
-}
-
-@media (max-width: 560px) {
-  .bento {
-    gap: 12px;
-  }
-
-  /* Bio and education go full width; the numbers stay two across */
-  .bento > :not(.stat) {
-    grid-column: span 2;
+  .column {
+    margin-left: 0;
   }
 }
