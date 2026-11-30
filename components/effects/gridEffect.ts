@@ -388,7 +388,10 @@ export function createInteractiveGrid(canvas: HTMLCanvasElement, { cell, focus }
 
   function onDown(e: PointerEvent) {
     if (reduceMotion) return;
-    if (e.target instanceof Element && e.target.closest("a, button, input, textarea, select, video")) return;
+    // No ripple when clicking controls, or when dragging a 3D scene marked data-grid-ignore
+    if (e.target instanceof Element && e.target.closest("a, button, input, textarea, select, video, [data-grid-ignore]")) {
+      return;
+    }
     const { x, y } = toLocal(e);
     ripples.push({ x, y, age: 0 });
     if (ripples.length > 4) ripples.shift();

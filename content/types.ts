@@ -60,7 +60,26 @@ export type Education = {
   detail: string;
 };
 
-export type SkillGroup = { group: string; items: string[] };
+/** Particle shapes the Toolkit section can morph into. */
+export type ToolkitShape = "server" | "database" | "neural" | "code" | "loop";
+
+export type SkillGroup = {
+  group: string;
+  /** One line shown under the group name in the Toolkit section. */
+  blurb: string;
+  /** What the particles form while this group is on screen. */
+  shape: ToolkitShape;
+  items: string[];
+};
+
+/** A place on the contact globe. */
+export type GlobePlace = { label: string; detail: string; lat: number; lon: number };
+
+export type GlobeContent = {
+  home: GlobePlace;
+  /** Places linked to home by an animated arc. */
+  links: GlobePlace[];
+};
 
 /** One layer of the 3D stack diagram in the hero. */
 export type StackLayer = { name: string; tech: string };

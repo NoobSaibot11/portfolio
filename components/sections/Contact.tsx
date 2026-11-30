@@ -1,6 +1,7 @@
-import { profile } from "@/content";
+import { globe, profile } from "@/content";
 import { LinkButton } from "@/components/ui/LinkButton";
 import { InteractiveGrid } from "@/components/effects/InteractiveGrid";
+import { GlobeCanvas } from "@/components/three/GlobeCanvas";
 import styles from "./Contact.module.css";
 
 /** Builds the contact buttons, skipping any link left empty in content/profile.ts. */
@@ -23,29 +24,37 @@ export function Contact() {
       <div className={styles.panel} data-spotlight data-grid-host data-reveal>
         <div className={styles.glow} aria-hidden="true" />
         <InteractiveGrid cell={44} focus={[0.85, 0.05]} className={styles.grid} />
-        <p className={styles.index} aria-hidden="true">
-          04 <span>/ Contact</span>
-        </p>
-        <h2 id="contact-title" className={styles.title}>
-          Let&rsquo;s build something <em>reliable.</em>
-        </h2>
-        <p className={styles.text}>
-          Open to backend, full-stack and AI engineering roles. The fastest way to reach me:
-        </p>
-        <ul className={styles.links}>
-          {primary && (
-            <li>
-              <LinkButton href={primary.href} variant="primary">
-                {primary.label}
-              </LinkButton>
-            </li>
-          )}
-          {rest.map((link) => (
-            <li key={link.href}>
-              <LinkButton href={link.href}>{link.label}</LinkButton>
-            </li>
-          ))}
-        </ul>
+
+        <div className={styles.copy}>
+          <p className={styles.index} aria-hidden="true">
+            05 <span>/ Contact</span>
+          </p>
+          <h2 id="contact-title" className={styles.title}>
+            Let&rsquo;s build something <em>reliable.</em>
+          </h2>
+          <p className={styles.text}>
+            Open to backend, full-stack and AI engineering roles. Based in {profile.location}; the fastest way to
+            reach me:
+          </p>
+          <ul className={styles.links}>
+            {primary && (
+              <li>
+                <LinkButton href={primary.href} variant="primary">
+                  {primary.label}
+                </LinkButton>
+              </li>
+            )}
+            {rest.map((link) => (
+              <li key={link.href}>
+                <LinkButton href={link.href}>{link.label}</LinkButton>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className={styles.visual} data-grid-ignore>
+          <GlobeCanvas globe={globe} />
+        </div>
       </div>
     </section>
   );

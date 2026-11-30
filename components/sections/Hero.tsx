@@ -61,7 +61,7 @@ export function Hero() {
           </div>
         </div>
 
-        <div className={styles.visual}>
+        <div className={styles.visual} data-grid-ignore>
           <StackCanvas diagram={stackDiagram} />
         </div>
       </div>

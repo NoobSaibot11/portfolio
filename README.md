@@ -21,11 +21,16 @@ components/
     Experience.tsx      timeline of cards
     Projects.tsx        list of ProjectCard
     ProjectCard.tsx     tilting demo video, metrics, highlights, stack
-    About.tsx           bento grid: bio, education, numbers, skills
-    Contact.tsx
-  three/                the interactive 3D hero diagram
-    StackCanvas.tsx     loads the scene lazily in the browser
-    stackScene.ts       plain three.js scene: layers, packets, AI node, labels
+    Toolkit.tsx         skill groups beside the particle morph
+    ToolkitSteps.tsx    scroll tracking that drives the morph (client component)
+    About.tsx           bento grid: bio, education, numbers
+    Contact.tsx         contact links beside the globe
+  three/                three.js scenes, each loaded only when needed
+    StackCanvas.tsx     hero: exploded stack of layers with packets and an AI node
+    stackScene.ts
+    particleMorph.ts    Toolkit: ~14k particles morphing between shapes (GPU shader)
+    GlobeCanvas.tsx     Contact: dotted globe with an animated arc and markers
+    globeScene.ts
   effects/              small client-side interactions
     InteractiveGrid.tsx grid that bends toward the cursor, lights a trail, ripples on click
     gridEffect.ts       the canvas drawing behind InteractiveGrid
@@ -47,7 +52,8 @@ content/                everything shown on the site — edit these
   projects.ts           featured projects
   highlights.ts         headline numbers in the About section
   education.ts
-  skills.ts
+  skills.ts             skill groups: blurb, particle shape, tools
+  globe.ts              places and arcs on the contact globe
   types.ts              shapes of the data above
   index.ts              re-exports everything
 
@@ -58,10 +64,13 @@ Each component has its styles in a `*.module.css` file beside it.
 
 ## Effects and motion
 
-- The 3D diagram is decorative: three.js downloads only after the page has rendered, and the
-  hero works without it (no WebGL, or the script fails).
-- With **reduce motion** turned on in the OS, the diagram stays still, the headline and
-  reveals don't animate, the tech band stops scrolling, and numbers show their final value.
+- The 3D scenes are decorative: three.js downloads only after the page has rendered, the
+  particles and globe load only as their sections approach, each pauses when off screen, and
+  the page works without them (no WebGL, or a script fails).
+- With **reduce motion** turned on in the OS, the 3D scenes stay still (the particles switch
+  shapes without animating), the headline and reveals don't animate, the tech band stops
+  scrolling, and numbers show their final value.
+- Globe land data: Natural Earth via the `world-atlas` package.
 
 ## Edit your details
 

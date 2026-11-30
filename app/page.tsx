@@ -4,6 +4,7 @@ import { Hero } from "@/components/sections/Hero";
 import { TechMarquee } from "@/components/sections/TechMarquee";
 import { Experience } from "@/components/sections/Experience";
 import { Projects } from "@/components/sections/Projects";
+import { Toolkit } from "@/components/sections/Toolkit";
 import { About } from "@/components/sections/About";
 import { Contact } from "@/components/sections/Contact";
 import { SpotlightTracker } from "@/components/effects/SpotlightTracker";
@@ -20,6 +21,7 @@ export default function Home() {
         <TechMarquee />
         <Experience />
         <Projects />
+        <Toolkit />
         <About />
         <Contact />
       </main>

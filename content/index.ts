@@ -8,4 +8,5 @@ export { projects } from "./projects";
 export { highlights } from "./highlights";
 export { education } from "./education";
 export { skills } from "./skills";
+export { globe } from "./globe";
 export type * from "./types";

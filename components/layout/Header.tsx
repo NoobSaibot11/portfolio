@@ -5,6 +5,7 @@ import styles from "./Header.module.css";
 const navItems = [
   { href: "#experience", label: "Experience" },
   { href: "#work", label: "Projects" },
+  { href: "#toolkit", label: "Toolkit" },
   { href: "#about", label: "About" },
   { href: "#contact", label: "Contact" },
 ];

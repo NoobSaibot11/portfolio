@@ -3,11 +3,16 @@
   padding-bottom: 112px;
 }
 
+/* Text on the left, globe on the right */
 .panel {
   position: relative;
   isolation: isolate;
   overflow: clip;
-  padding: 72px 56px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: 24px;
+  padding: 56px;
   border: 1px solid var(--line);
   border-radius: 28px;
   background: color-mix(in srgb, var(--surface) 80%, transparent);
@@ -27,7 +32,12 @@
   background:
     radial-gradient(520px circle at var(--mx, 82%) var(--my, 10%), color-mix(in srgb, var(--accent) 40%, transparent), transparent 60%),
     radial-gradient(460px circle at 100% 100%, color-mix(in srgb, var(--accent-2) 35%, transparent), transparent 60%);
-  transition: background-position 0.3s ease;
+}
+
+.visual {
+  width: 100%;
+  max-width: 480px;
+  justify-self: end;
 }
 
 .index {
@@ -44,14 +54,15 @@
 }
 
 .title {
-  font-size: clamp(44px, 7vw, 84px);
-  max-width: 18ch;
+  font-size: clamp(44px, 6vw, 80px);
+  max-width: 14ch;
   text-wrap: balance;
 }
 
 .text {
   color: var(--muted);
   font-size: 18px;
+  max-width: 46ch;
   margin: 24px 0 32px;
 }
 
@@ -64,6 +75,18 @@
   gap: 12px;
 }
 
+@media (max-width: 900px) {
+  .panel {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .visual {
+    justify-self: center;
+    max-width: 400px;
+  }
+}
+
 @media (max-width: 560px) {
   .contact {
     padding-top: 48px;
@@ -71,7 +94,7 @@
   }
 
   .panel {
-    padding: 44px 22px;
+    padding: 40px 22px 24px;
     border-radius: 22px;
   }
 }
